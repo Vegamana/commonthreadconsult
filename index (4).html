@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Thread Consulting | Product Leadership &amp; Salesforce Solutions</title>
+<meta name="description" content="Independent consultancy offering product leadership for healthcare and software companies, and Salesforce workflow and AI solutions.">
+<meta name="theme-color" content="#0b1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Common Thread Consulting">
+<meta property="og:title" content="Common Thread Consulting | Connecting Customer, Product, and Profit">
+<meta property="og:description" content="Product leadership for software companies and Salesforce workflow and AI solutions, led by Bob Barbo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* ==========================================================================
+   Common Thread Consulting — design system
+   Tokens → base → layout → components → sections → responsive
+   ========================================================================== */
+
+:root {
+  /* Colour */
+  --navy-950: #08111e;
+  --navy-900: #0b1626;
+  --navy-800: #11233b;
+  --navy-700: #1a3253;
+  --ink: #16202e;
+  --muted: #566274;
+  --muted-on-dark: #a9b6c8;
+  --paper: #faf8f4;
+  --paper-2: #f1eee7;
+  --white: #ffffff;
+  --line: rgba(14, 26, 43, 0.12);
+  --line-on-dark: rgba(255, 255, 255, 0.14);
+  --blue: #1d5fa6;          /* restrained accent, links on light */
+  --blue-light: #8dbbeb;    /* accent on dark */
+  --thread: #b9824a;        /* warm copper: the "thread" accent */
+  --thread-light: #d8a770;
+
+  /* Type */
+  --font-head: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --fs-h2: clamp(1.85rem, 1.3rem + 2vw, 2.75rem);
+  --fs-h3: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-sm: 0 1px 2px rgba(11, 22, 38, 0.06);
+  --shadow-md: 0 12px 32px -12px rgba(11, 22, 38, 0.18);
+
+  /* Spacing */
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-y: clamp(72px, 9vw, 128px);
+  --container: 1200px;
+  --nav-h: 76px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: -0.03em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.01em; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+.on-dark :focus-visible, .site-header[data-theme="dark"]:not(.is-scrolled) :focus-visible { outline-color: var(--blue-light); }
+
+.skip-link {
+  position: absolute; left: 16px; top: -100px; z-index: 200;
+  background: var(--navy-900); color: var(--white);
+  padding: 10px 16px; border-radius: var(--radius-sm); text-decoration: none;
+}
+.skip-link:focus { top: 16px; }
+
+/* ---------- Layout ---------- */
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); }
+.section--alt { background: var(--paper-2); }
+.section--dark { background: var(--navy-900); color: var(--white); }
+.section-head { max-width: 46rem; margin-bottom: clamp(40px, 5vw, 64px); }
+.section-head > p:not(.eyebrow) { margin-top: 20px; font-size: var(--fs-lead); color: var(--muted); }
+.on-dark .section-head > p:not(.eyebrow), .section--dark .section-head > p:not(.eyebrow) { color: var(--muted-on-dark); }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-head);
+  font-size: var(--fs-eyebrow); font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--thread); }
+.on-dark .eyebrow, .section--dark .eyebrow { color: var(--blue-light); }
+
+/* ---------- Buttons & links ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--font-head); font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.005em;
+  line-height: 1; text-decoration: none; white-space: nowrap;
+  padding: 16px 26px; border-radius: var(--radius-sm);
+  border: 1px solid transparent; cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.btn svg { width: 16px; height: 16px; transition: transform 0.25s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn--primary { background: var(--navy-900); color: var(--white); }
+.btn--primary:hover { background: var(--navy-700); }
+.btn--ghost { border-color: rgba(14, 26, 43, 0.28); color: var(--ink); }
+.btn--ghost:hover { border-color: var(--ink); background: rgba(14, 26, 43, 0.04); }
+.on-dark .btn--primary { background: var(--paper); color: var(--navy-900); }
+.on-dark .btn--primary:hover { background: var(--white); }
+.on-dark .btn--ghost { border-color: rgba(255, 255, 255, 0.34); color: var(--white); }
+.on-dark .btn--ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.07); }
+.btn--sm { padding: 12px 20px; font-size: 0.875rem; }
+
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-head); font-weight: 700; font-size: 0.9375rem;
+  color: var(--blue); text-decoration: none;
+  padding-bottom: 2px; border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease), gap 0.25s var(--ease);
+}
+.link-arrow svg { width: 15px; height: 15px; }
+.link-arrow:hover { border-color: currentColor; gap: 12px; }
+.section--dark .link-arrow { color: var(--blue-light); }
+
+/* ---------- Header / navigation ---------- */
+.site-header {
+  position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 100; height: var(--nav-h);
+  transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease), color 0.3s var(--ease);
+}
+.site-header[data-theme="dark"] { color: var(--white); }
+.site-header[data-theme="light"], .site-header.is-scrolled {
+  background: rgba(250, 248, 244, 0.94);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+  box-shadow: 0 1px 0 var(--line);
+  color: var(--ink);
+}
+.nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.brand { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; gap: 5px; }
+.brand__name { font-family: var(--font-head); font-weight: 800; font-size: 1.1875rem; letter-spacing: -0.02em; }
+.brand__sub { font-family: var(--font-head); font-weight: 600; font-size: 0.625rem; letter-spacing: 0.32em; text-transform: uppercase; opacity: 0.7; padding-left: 1px; }
+.nav__links { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 36px); }
+.nav__link {
+  position: relative; font-size: 0.9375rem; font-weight: 500; text-decoration: none; padding: 8px 0; opacity: 0.86;
+  transition: opacity 0.2s var(--ease);
+}
+.nav__link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
+  background: var(--thread); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease);
+}
+.nav__link:hover, .nav__link[aria-current="page"] { opacity: 1; }
+.nav__link:hover::after, .nav__link[aria-current="page"]::after { transform: scaleX(1); }
+.site-header[data-theme="dark"]:not(.is-scrolled) .btn--nav { border-color: rgba(255, 255, 255, 0.4); color: var(--white); background: transparent; }
+.site-header[data-theme="dark"]:not(.is-scrolled) .btn--nav:hover { background: var(--white); color: var(--navy-900); border-color: var(--white); }
+.btn--nav { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+.btn--nav:hover { background: var(--navy-700); border-color: var(--navy-700); }
+
+.nav__toggle {
+  display: none; width: 44px; height: 44px; margin-right: -10px;
+  background: none; border: 0; color: inherit; cursor: pointer; position: relative;
+}
+.nav__toggle span, .nav__toggle span::before, .nav__toggle span::after {
+  content: ""; position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; border-radius: 2px;
+  transition: transform 0.3s var(--ease), opacity 0.2s;
+}
+.nav__toggle span { top: 21px; }
+.nav__toggle span::before { left: 0; right: 0; top: -7px; }
+.nav__toggle span::after { left: 0; right: 0; top: 7px; }
+.nav-open .nav__toggle span { background: transparent; }
+.nav-open .nav__toggle span::before { transform: translateY(7px) rotate(45deg); }
+.nav-open .nav__toggle span::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; color: var(--white);
+  background:
+    radial-gradient(60% 70% at 85% 40%, rgba(29, 95, 166, 0.22), transparent 70%),
+    linear-gradient(165deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + clamp(48px, 8vw, 112px));
+  padding-bottom: clamp(64px, 9vw, 120px);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.2px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to right, transparent 30%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 30%, #000 100%);
+}
+.hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(32px, 5vw, 80px); }
+.hero__copy { max-width: 36rem; }
+.hero h1 { margin-bottom: 28px; }
+.hero h1 .accent { color: var(--thread-light); }
+.hero__lead { font-size: var(--fs-lead); color: var(--muted-on-dark); max-width: 32rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+.hero__audience { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line-on-dark); display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: var(--fs-small); color: var(--muted-on-dark); }
+.hero__audience strong { color: var(--white); font-weight: 600; }
+.hero__visual { width: 100%; max-width: 580px; margin-left: auto; }
+.threads-svg { width: 100%; height: auto; overflow: visible; }
+.threads-svg text { font-family: var(--font-head); font-weight: 600; font-size: 17px; letter-spacing: 0.02em; fill: rgba(255, 255, 255, 0.86); }
+.threads-svg .t-line { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.25; }
+.threads-svg .t-flow { fill: none; stroke: var(--blue-light); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3 14; opacity: 0.85; animation: flow 22s linear infinite; }
+.threads-svg .t-main { fill: none; stroke: var(--thread-light); stroke-width: 3; stroke-linecap: round; }
+.threads-svg .t-node { fill: var(--navy-900); stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.5; }
+.threads-svg .t-join { fill: var(--thread-light); transform-box: fill-box; transform-origin: center; animation: pulse 4.5s ease-in-out infinite; }
+.threads-svg .t-end { fill: var(--thread-light); }
+@keyframes flow { to { stroke-dashoffset: -340; } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.75; } }
+
+/* ---------- Intro ---------- */
+.intro__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.intro__copy p + p { margin-top: 20px; }
+.intro__copy p { color: var(--muted); font-size: var(--fs-lead); }
+.intro__copy p:first-child { color: var(--ink); }
+.intro__sig { margin-top: 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.intro__sig span { font-family: var(--font-head); font-weight: 700; }
+.intro__sig small { display: block; font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: var(--fs-small); }
+.background { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.background li { padding: 24px 28px 0 0; }
+.background li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+.background h3 { font-size: 1rem; margin-bottom: 8px; }
+.background p { font-size: var(--fs-small); color: var(--muted); }
+
+/* ---------- Services ---------- */
+.practices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.practice { padding: clamp(28px, 3.5vw, 48px) clamp(0px, 3vw, 48px) clamp(28px, 3.5vw, 48px) 0; display: flex; flex-direction: column; }
+.practice + .practice { padding-left: clamp(0px, 3vw, 48px); padding-right: 0; border-left: 1px solid var(--line); }
+.practice__num { font-family: var(--font-head); font-weight: 700; font-size: var(--fs-small); color: var(--thread); letter-spacing: 0.08em; margin-bottom: 20px; }
+.practice h3 { font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.875rem); margin-bottom: 16px; }
+.practice > p { color: var(--muted); }
+.practice__for { margin-top: 16px; font-size: var(--fs-small); color: var(--muted); }
+.practice__for strong { color: var(--ink); font-weight: 600; }
+.engagements { margin: 32px 0; border-top: 1px solid var(--line); }
+.engagements li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: baseline; transition: padding-left 0.3s var(--ease); }
+.engagements li:hover { padding-left: 8px; }
+.engagements strong { font-family: var(--font-head); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+.engagements em { font-style: normal; font-size: 0.8125rem; color: var(--muted); text-align: right; }
+.practice .link-arrow { margin-top: auto; align-self: flex-start; }
+
+.addons { margin-top: clamp(48px, 6vw, 72px); }
+.addons__head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+.addons__head h3 { font-size: 1.125rem; }
+.addons__head p { color: var(--muted); font-size: var(--fs-small); }
+.addons__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.addon { padding: 24px 28px 0 0; border-top: 1px solid var(--line); position: relative; }
+.addon + .addon { padding-left: 28px; }
+.addon::before { content: ""; position: absolute; top: -1px; left: 0; width: 0; height: 2px; background: var(--thread); transition: width 0.45s var(--ease); }
+.addon + .addon::before { left: 0; }
+.addon:hover::before { width: 100%; }
+.addon h4 { font-size: 1.0625rem; margin-bottom: 10px; }
+.addon p { color: var(--muted); font-size: 0.9375rem; }
+.addon small { display: block; margin-top: 14px; font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
+.pricing-note { margin-top: 32px; font-size: var(--fs-small); color: var(--muted); }
+
+/* ---------- Why ---------- */
+.why__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.why__intro { position: sticky; top: calc(var(--nav-h) + 32px); }
+.why__intro > p:not(.eyebrow) { margin-top: 20px; font-size: var(--fs-lead); color: var(--muted); }
+.reasons li { padding: 28px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 48px 1fr; gap: 8px 12px; }
+.reasons li:last-child { border-bottom: 1px solid var(--line); }
+.reasons .n { font-family: var(--font-head); font-weight: 700; font-size: var(--fs-small); color: var(--thread); padding-top: 4px; letter-spacing: 0.08em; }
+.reasons h3 { margin-bottom: 8px; }
+.reasons p { color: var(--muted); }
+
+/* ---------- Approach (four threads) ---------- */
+.threads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); position: relative; }
+.thread { position: relative; padding-top: 36px; }
+.thread::before { content: ""; position: absolute; top: 4px; left: 0; right: calc(clamp(20px, 3vw, 40px) * -1); height: 1px; background: linear-gradient(90deg, var(--thread), rgba(185, 130, 74, 0.25)); }
+.thread:last-child::before { right: 0; background: linear-gradient(90deg, var(--thread), var(--thread)); }
+.thread::after { content: ""; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--paper-2); border: 2px solid var(--thread); transition: background-color 0.3s var(--ease); }
+.thread:hover::after { background: var(--thread); }
+.thread .n { font-family: var(--font-head); font-weight: 700; font-size: var(--fs-small); color: var(--thread); letter-spacing: 0.08em; display: block; margin-bottom: 12px; }
+.thread h3 { margin-bottom: 12px; font-size: 1.375rem; }
+.thread p { color: var(--muted); font-size: 0.9375rem; }
+.approach__close { margin-top: clamp(40px, 5vw, 64px); max-width: 40rem; font-family: var(--font-head); font-weight: 600; font-size: var(--fs-h3); letter-spacing: -0.01em; line-height: 1.35; }
+
+/* ---------- Salesforce ---------- */
+.sf__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.sf__copy > p:not(.eyebrow):not(.disclaimer) { font-size: var(--fs-lead); color: var(--muted-on-dark); margin-top: 20px; max-width: 34rem; }
+.sf__list { margin-top: 36px; border-top: 1px solid var(--line-on-dark); }
+.sf__list li { padding: 20px 0; border-bottom: 1px solid var(--line-on-dark); }
+.sf__list h3 { font-size: 1.0625rem; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.sf__list h3 small { font-family: var(--font-body); font-weight: 500; font-size: 0.8125rem; color: var(--muted-on-dark); text-align: right; }
+.sf__list p { color: var(--muted-on-dark); font-size: 0.9375rem; max-width: 34rem; }
+.sf__actions { margin-top: 36px; }
+.disclaimer { margin-top: 28px; font-size: 0.8125rem; color: var(--muted-on-dark); max-width: 34rem; opacity: 0.85; }
+.sf__visual { max-width: 460px; width: 100%; margin-inline: auto; }
+.hub-svg { width: 100%; height: auto; overflow: visible; }
+.hub-svg .h-ring { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-dasharray: 2 6; }
+.hub-svg .h-line { stroke: rgba(255, 255, 255, 0.24); stroke-width: 1.25; }
+.hub-svg .h-flow { stroke: var(--thread-light); stroke-width: 1.5; stroke-dasharray: 3 12; stroke-linecap: round; animation: flow-in 16s linear infinite; }
+.hub-svg .h-node { fill: var(--navy-900); stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.5; }
+.hub-svg .h-hub-base { fill: var(--navy-900); }
+.hub-svg .h-hub { fill: rgba(29, 95, 166, 0.32); stroke: var(--blue-light); stroke-width: 1.5; }
+.hub-svg text { font-family: var(--font-head); font-weight: 700; font-size: 14px; fill: var(--white); text-anchor: middle; }
+@keyframes flow-in { to { stroke-dashoffset: -300; } }
+.sf__caption { margin-top: 24px; text-align: center; font-size: var(--fs-small); color: var(--muted-on-dark); }
+.sf__caption strong { display: block; font-family: var(--font-head); font-size: 1.25rem; color: var(--white); margin-bottom: 4px; }
+
+/* ---------- Results ---------- */
+.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.result { padding: 32px 32px 36px 0; border-bottom: 1px solid var(--line); }
+.result:not(:nth-child(3n + 1)) { padding-left: 32px; border-left: 1px solid var(--line); }
+.stat { display: block; font-family: var(--font-head); font-weight: 700; font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; }
+.result p { color: var(--muted); font-size: 0.9375rem; max-width: 22rem; }
+.results-note { margin-top: 28px; font-size: var(--fs-small); color: var(--muted); }
+
+/* ---------- CTA ---------- */
+.cta { position: relative; overflow: hidden; text-align: center; color: var(--white);
+  background: radial-gradient(55% 90% at 50% 0%, rgba(29, 95, 166, 0.25), transparent 70%), var(--navy-900);
+  padding-block: clamp(80px, 10vw, 144px); }
+.cta .container { position: relative; }
+.cta h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); max-width: 18ch; margin-inline: auto; }
+.cta p:not(.cta__mail) { margin: 24px auto 0; max-width: 38rem; font-size: var(--fs-lead); color: var(--muted-on-dark); }
+.cta__actions { margin-top: 40px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.cta__mail { margin-top: 28px; font-size: var(--fs-small); color: var(--muted-on-dark); }
+.cta__mail a { color: var(--white); text-decoration: underline; text-decoration-color: var(--thread); text-underline-offset: 4px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--navy-950); color: var(--muted-on-dark); padding-top: clamp(56px, 7vw, 88px); font-size: 0.9375rem; }
+.footer__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: clamp(32px, 5vw, 64px); padding-bottom: 56px; }
+.site-footer .brand { color: var(--white); margin-bottom: 20px; }
+.footer__about { max-width: 22rem; font-size: var(--fs-small); }
+.footer__col h4 { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); margin-bottom: 20px; }
+.footer__col li + li { margin-top: 12px; }
+.footer__col a { text-decoration: none; transition: color 0.2s var(--ease); }
+.footer__col a:hover { color: var(--white); }
+.footer__col address { font-style: normal; line-height: 1.7; }
+.footer__bottom { border-top: 1px solid var(--line-on-dark); padding-block: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 0.8125rem; }
+.footer__bottom p { max-width: 46rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .background { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .background li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .background li:nth-child(n + 3) { margin-top: 24px; border-top: 1px solid var(--line); }
+  .threads { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+  .thread:nth-child(2)::before { right: 0; }
+  .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+  .result:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--line); }
+  .result:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer__brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 880px) {
+  .nav__toggle { display: block; }
+  .nav__links {
+    position: fixed; top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); right: 0; bottom: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--navy-900); color: var(--white); padding: 24px var(--gutter) 40px; overflow-y: auto;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0s linear 0.3s;
+  }
+  .nav-open .nav__links { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav-open .site-header { background: var(--navy-900); color: var(--white); box-shadow: none; }
+  .nav__link { font-family: var(--font-head); font-size: 1.5rem; font-weight: 600; padding: 18px 0; border-bottom: 1px solid var(--line-on-dark); opacity: 1; }
+  .nav__link::after { display: none; }
+  .site-header[data-theme] .nav__links .btn--nav { margin-top: 28px; padding: 18px; background: var(--paper); color: var(--navy-900); border-color: var(--paper); font-size: 1rem; }
+
+  .hero__grid, .intro__grid, .why__grid, .sf__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__visual { margin: 8px auto 0; max-width: 480px; }
+  .why__intro { position: static; }
+  .practices { grid-template-columns: minmax(0, 1fr); }
+  .practice, .practice + .practice { padding: 36px 0; border-left: 0; }
+  .practice + .practice { border-top: 1px solid var(--line); }
+  .addons__grid { grid-template-columns: minmax(0, 1fr); }
+  .addon, .addon + .addon { padding: 24px 0 28px; }
+  .sf__visual { order: -1; max-width: 360px; }
+}
+
+@media (max-width: 640px) {
+  :root { --nav-h: 68px; }
+  .hero__actions .btn, .cta__actions .btn { width: 100%; }
+  .hero__audience { margin-top: 40px; flex-direction: column; gap: 6px; }
+  .threads-svg text { font-size: 20px; }
+  .background { grid-template-columns: minmax(0, 1fr); }
+  .background li, .background li + li { padding: 20px 0; border-left: 0; }
+  .background li:nth-child(n + 2) { margin-top: 0; border-top: 1px solid var(--line); }
+  .threads { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .thread { padding: 0 0 36px 32px; }
+  .thread::before { top: 4px; bottom: 0; left: 4px; right: auto; width: 1px; height: auto; background: linear-gradient(180deg, var(--thread), rgba(185, 130, 74, 0.25)); }
+  .thread:nth-child(2)::before { right: auto; }
+  .thread:last-child::before { right: auto; bottom: auto; height: 12px; background: var(--thread); }
+  .thread:last-child { padding-bottom: 0; }
+  .thread::after { top: 0; }
+  .results { grid-template-columns: minmax(0, 1fr); }
+  .result, .result:nth-child(even), .result:nth-child(odd) { padding: 28px 0; border-left: 0; }
+  .sf__list h3 { flex-direction: column; gap: 2px; }
+  .sf__list h3 small { text-align: left; }
+  .footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer__col--contact { grid-column: 1 / -1; }
+  .reasons li { grid-template-columns: 36px 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
+
+</style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="site-header" data-theme="dark">
+    <div class="container nav">
+      <a class="brand" href="#main" aria-label="Common Thread Consulting, home">
+        <span class="brand__name">Common Thread</span>
+        <span class="brand__sub">Consulting</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+      <nav class="nav__links" id="site-menu" aria-label="Primary">
+        <a class="nav__link" href="#services">Product Leadership</a>
+        <a class="nav__link" href="#salesforce-expertise">Salesforce Solutions</a>
+        <a class="nav__link" href="#approach">Approach</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#contact">Contact</a>
+        <a class="btn btn--sm btn--nav" href="#contact">Let’s Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero on-dark" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Product leadership &amp; Salesforce solutions</p>
+          <h1 id="hero-title">Connecting customer, product, and <span class="accent">profit.</span></h1>
+          <p class="hero__lead">Most projects stall in the handoffs between users, builders, and the business. Common Thread finds those gaps and closes them, as product owner, project lead, and Salesforce architect.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contact">Let’s Talk <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#services">Explore Our Services</a>
+          </div>
+          <p class="hero__audience">
+            <span><strong>Product leadership</strong> for digital health teams, payers, and software vendors</span>
+            <span><strong>Salesforce solutions</strong> for any industry</span>
+          </p>
+        </div>
+
+        <div class="hero__visual">
+          <svg class="threads-svg" viewBox="0 0 600 520" role="img" aria-label="Four threads — Customer, Development, Company, and Revenue — drawn together into one.">
+            <g>
+              <path class="t-line" d="M30 70 C 220 70, 240 260, 380 260"/>
+              <path class="t-line" d="M30 190 C 220 190, 250 260, 380 260"/>
+              <path class="t-line" d="M30 330 C 220 330, 250 260, 380 260"/>
+              <path class="t-line" d="M30 450 C 220 450, 240 260, 380 260"/>
+              <path class="t-flow" d="M30 70 C 220 70, 240 260, 380 260"/>
+              <path class="t-flow" d="M30 190 C 220 190, 250 260, 380 260" style="animation-duration:26s"/>
+              <path class="t-flow" d="M30 330 C 220 330, 250 260, 380 260" style="animation-duration:24s"/>
+              <path class="t-flow" d="M30 450 C 220 450, 240 260, 380 260" style="animation-duration:28s"/>
+              <path class="t-main" d="M380 260 H 560"/>
+            </g>
+            <g>
+              <circle class="t-node" cx="30" cy="70" r="7"/>
+              <circle class="t-node" cx="30" cy="190" r="7"/>
+              <circle class="t-node" cx="30" cy="330" r="7"/>
+              <circle class="t-node" cx="30" cy="450" r="7"/>
+              <circle class="t-join" cx="380" cy="260" r="8"/>
+              <circle class="t-end" cx="560" cy="260" r="6"/>
+            </g>
+            <g aria-hidden="true">
+              <text x="30" y="48">Customer</text>
+              <text x="30" y="168">Development</text>
+              <text x="30" y="308">Company</text>
+              <text x="30" y="428">Revenue</text>
+              <text x="470" y="238" text-anchor="middle">One thread</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="section" id="about" aria-labelledby="intro-title">
+      <div class="container">
+        <div class="intro__grid">
+          <div>
+            <p class="eyebrow">Introduction</p>
+            <h2 id="intro-title">A principal-led consultancy, built on 35 years of hands-on work.</h2>
+          </div>
+          <div class="intro__copy">
+            <p>Bob Barbo started at the lab bench and has spent 35 years working across organizations: quality systems, ERP implementations, clinical software, product leadership, and Salesforce.</p>
+            <p>What he enjoys most is sitting with the nurse, the engineer, and the executive, helping each see the same problem, and then building the fix together. The biggest wins usually hide in the handoffs between departments.</p>
+            <div class="intro__sig">
+              <span>Bob Barbo <small>Principal, Common Thread Consulting</small></span>
+              <a class="link-arrow" href="#about">About Bob <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <ul class="background">
+          <li><h3>Biotechnology and medical devices</h3><p>Lab technician, ISO 9000 program manager, data analyst</p></li>
+          <li><h3>Enterprise systems</h3><p>Oracle ERP order processing and shipping</p></li>
+          <li><h3>Healthcare software</h3><p>Clinical applications, prior authorization, interoperability, FHIR API</p></li>
+          <li><h3>Product leadership and AI</h3><p>Roadmaps, data platforms, Salesforce automation</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section section--alt" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Two practices, one way of working.</h2>
+          <p>Whether the work is a software roadmap or a Salesforce workflow, the same product owner is accountable for it from first conversation to release.</p>
+        </div>
+
+        <div class="practices">
+          <article class="practice">
+            <span class="practice__num">01</span>
+            <h3>Product leadership for software companies</h3>
+            <p>An experienced product owner for healthcare providers, payers, and software solution vendors. Roadmaps, backlogs, integrations, and releases that ship.</p>
+            <p class="practice__for"><strong>For</strong> digital health teams, payers, and software vendors that need senior product direction.</p>
+            <ul class="engagements">
+              <li><strong>Strategy and Roadmap Sprint</strong><em>Fixed scope</em></li>
+              <li><strong>Payer Integration and Prior Auth Readiness</strong><em>Scoped project</em></li>
+            </ul>
+            <a class="link-arrow" href="#services">See product leadership services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="practice">
+            <span class="practice__num">02</span>
+            <h3>Salesforce workflow and AI solutions</h3>
+            <p>Process automation on Salesforce for any industry, led as product owner. Focused fixes for existing orgs, and Claude AI added where it pays off.</p>
+            <p class="practice__for"><strong>For</strong> teams with manual, spreadsheet-driven processes, and existing Salesforce orgs with a backlog.</p>
+            <ul class="engagements">
+              <li><strong>Workflow Build Sprint</strong><em>Fixed scope per release</em></li>
+              <li><strong>Claude AI Integration for Salesforce</strong><em>Scoped project, then optional retainer</em></li>
+              <li><strong>Org Tune-Up</strong><em>2 to 6 weeks, fixed fee</em></li>
+            </ul>
+            <a class="link-arrow" href="#salesforce-expertise">See Salesforce services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+
+        <div class="addons">
+          <div class="addons__head">
+            <h3>Available with either service</h3>
+            <p>These three start many engagements and also work on their own.</p>
+          </div>
+          <div class="addons__grid">
+            <div class="addon">
+              <h4>Thread Diagnostic</h4>
+              <p>Find where the threads break: cross-team interviews, a workflow and tool audit, and a prioritized roadmap with estimated return.</p>
+              <small>2 to 4 weeks, fixed fee</small>
+            </div>
+            <div class="addon">
+              <h4>Fractional Product Owner</h4>
+              <p>Day-to-day roadmap, backlog, and release ownership for teams without product direction, 10 to 20 hours a week.</p>
+              <small>Monthly retainer</small>
+            </div>
+            <div class="addon">
+              <h4>Technical Project Management</h4>
+              <p>Plans, timelines, milestones, and risk management for technical projects, coordinating vendors, internal engineers, and offshore teams.</p>
+              <small>Fixed scope or monthly retainer</small>
+            </div>
+          </div>
+          <p class="pricing-note">Pricing is set per engagement. Get in touch for a plan that fits your organization.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section" aria-labelledby="why-title">
+      <div class="container why__grid">
+        <div class="why__intro">
+          <p class="eyebrow">Why Common Thread</p>
+          <h2 id="why-title">Senior judgment, applied where projects actually break.</h2>
+          <p>You have engineers and a vision. What is usually missing is someone to connect customer needs, delivery, and the business around them.</p>
+        </div>
+        <ol class="reasons">
+          <li><span class="n">01</span><div><h3>Focused on the handoffs</h3><p>The biggest wins usually hide in the handoffs between departments, so that is where the work starts.</p></div></li>
+          <li><span class="n">02</span><div><h3>Senior, hands-on leadership</h3><p>You work directly with the principal, who acts as product owner and project lead: 35 years across biotechnology, enterprise systems, healthcare software, and Salesforce.</p></div></li>
+          <li><span class="n">03</span><div><h3>Design and build under one plan</h3><p>A product owner who designs the solution, and a trusted engineering partner who has built custom workflows with him over many years and has used Claude in real workflows.</p></div></li>
+          <li><span class="n">04</span><div><h3>Defined scope, set per engagement</h3><p>Engagements run as fixed-scope sprints, fixed-fee projects, or monthly retainers, with pricing set to fit your organization.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="section section--alt" id="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Our approach</p>
+          <h2 id="approach-title">Four threads, checked on every engagement.</h2>
+          <p>Whatever the platform, the work comes down to the same four questions. We find where the thread breaks, then pull it through.</p>
+        </div>
+        <ol class="threads">
+          <li class="thread"><span class="n">01</span><h3>Customer</h3><p>What problem is worth solving, and what do the people who use it actually need?</p></li>
+          <li class="thread"><span class="n">02</span><h3>Development</h3><p>Can the team build, test, and ship it well, and keep it running?</p></li>
+          <li class="thread"><span class="n">03</span><h3>Company</h3><p>Do the people, tools, and processes around it support it, and will they adopt it?</p></li>
+          <li class="thread"><span class="n">04</span><h3>Revenue</h3><p>Does it grow the business or lower its cost?</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Salesforce -->
+    <section class="section section--dark on-dark" id="salesforce-expertise" aria-labelledby="sf-title">
+      <div class="container sf__grid">
+        <div class="sf__copy">
+          <p class="eyebrow">Salesforce workflow and AI solutions</p>
+          <h2 id="sf-title">Workflows on Salesforce that teams actually adopt.</h2>
+          <p>If a process still runs on email and spreadsheets, or your Salesforce org has a backlog nobody owns, a product owner who designs the solution and a developer who builds it gets you moving.</p>
+          <ul class="sf__list">
+            <li><h3>Workflow Build Sprint <small>Fixed scope per release</small></h3><p>A custom Salesforce workflow from user stories to deployment: design, build, testing, training, and adoption support.</p></li>
+            <li><h3>Claude AI Integration <small>Scoped project, then optional retainer</small></h3><p>Identify the AI use cases worth building in your org, then design and implement them with the guardrails your business needs.</p></li>
+            <li><h3>Org Tune-Up <small>2 to 6 weeks, fixed fee</small></h3><p>Backlog triage, automation cleanup, quick wins, and a prioritized roadmap for an org that has grown tangled.</p></li>
+          </ul>
+          <div class="sf__actions"><a class="btn btn--primary" href="#salesforce-expertise">See Salesforce services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <p class="disclaimer">Common Thread Consulting is an independent consultancy and is not affiliated with Salesforce. Salesforce is a trademark of Salesforce, Inc.</p>
+        </div>
+
+        <figure class="sf__visual">
+          <svg class="hub-svg" viewBox="0 0 420 420" role="img" aria-label="Eight disconnected tools merging into a single platform.">
+            <circle class="h-ring" cx="210" cy="210" r="150"/>
+            <g>
+              <line class="h-line" x1="348.6" y1="267.4" x2="210" y2="210"/>
+              <line class="h-line" x1="267.4" y1="348.6" x2="210" y2="210"/>
+              <line class="h-line" x1="152.6" y1="348.6" x2="210" y2="210"/>
+              <line class="h-line" x1="71.4" y1="267.4" x2="210" y2="210"/>
+              <line class="h-line" x1="71.4" y1="152.6" x2="210" y2="210"/>
+              <line class="h-line" x1="152.6" y1="71.4" x2="210" y2="210"/>
+              <line class="h-line" x1="267.4" y1="71.4" x2="210" y2="210"/>
+              <line class="h-line" x1="348.6" y1="152.6" x2="210" y2="210"/>
+              <line class="h-flow" x1="348.6" y1="267.4" x2="210" y2="210"/>
+              <line class="h-flow" x1="267.4" y1="348.6" x2="210" y2="210" style="animation-duration:19s"/>
+              <line class="h-flow" x1="152.6" y1="348.6" x2="210" y2="210" style="animation-duration:15s"/>
+              <line class="h-flow" x1="71.4" y1="267.4" x2="210" y2="210" style="animation-duration:21s"/>
+              <line class="h-flow" x1="71.4" y1="152.6" x2="210" y2="210" style="animation-duration:17s"/>
+              <line class="h-flow" x1="152.6" y1="71.4" x2="210" y2="210" style="animation-duration:20s"/>
+              <line class="h-flow" x1="267.4" y1="71.4" x2="210" y2="210" style="animation-duration:14s"/>
+              <line class="h-flow" x1="348.6" y1="152.6" x2="210" y2="210" style="animation-duration:18s"/>
+            </g>
+            <g>
+              <circle class="h-node" cx="348.6" cy="267.4" r="11"/>
+              <circle class="h-node" cx="267.4" cy="348.6" r="11"/>
+              <circle class="h-node" cx="152.6" cy="348.6" r="11"/>
+              <circle class="h-node" cx="71.4" cy="267.4" r="11"/>
+              <circle class="h-node" cx="71.4" cy="152.6" r="11"/>
+              <circle class="h-node" cx="152.6" cy="71.4" r="11"/>
+              <circle class="h-node" cx="267.4" cy="71.4" r="11"/>
+              <circle class="h-node" cx="348.6" cy="152.6" r="11"/>
+            </g>
+            <circle class="h-hub-base" cx="210" cy="210" r="52"/>
+            <circle class="h-hub" cx="210" cy="210" r="52"/>
+            <text x="210" y="206">One</text>
+            <text x="210" y="224">platform</text>
+          </svg>
+          <figcaption class="sf__caption"><strong>8+ tools into one</strong>6+ hours saved per employee per month and operating costs down 15%+.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Results from earlier work</p>
+          <h2 id="results-title">Client names stay private. The outcomes are real.</h2>
+        </div>
+        <ul class="results">
+          <li class="result"><strong class="stat">$83M to nearly $100M</strong><p>Annual revenue growth on a national prior authorization and utilization management platform, through new clinical programs.</p></li>
+          <li class="result"><strong class="stat">$0 to $10M+</strong><p>Annual revenue from an evidence-based prior authorization portal, built from design through go-to-market.</p></li>
+          <li class="result"><strong class="stat">16 to 11 days</strong><p>Average time to release, after usability work on a clinical rules engine that also cut operating overhead 25%.</p></li>
+          <li class="result"><strong class="stat">8+ tools into one</strong><p>Disconnected tools merged onto a single Salesforce platform: 6+ hours saved per employee per month and operating costs down 15%+.</p></li>
+          <li class="result"><strong class="stat">30%+ faster</strong><p>RFP intake processing after automation, with less manual reporting and data reconciliation.</p></li>
+          <li class="result"><strong class="stat">100+ bugs in 5 weeks</strong><p>A backlog cleared and a triage process set up that raised development velocity on a cloud platform replacement.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta on-dark" id="contact" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Let’s build something better together.</h2>
+        <p>Tell me what is slowing you down. A first conversation costs nothing. Bring a process, a backlog, or a product that needs direction, and we will work out whether and how I can help.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="mailto:bob@commonthreadconsult.com">Start a Conversation <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="cta__mail">Or email <a href="mailto:bob@commonthreadconsult.com">bob@commonthreadconsult.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="#main" aria-label="Common Thread Consulting, home">
+            <span class="brand__name">Common Thread</span>
+            <span class="brand__sub">Consulting</span>
+          </a>
+          <p class="footer__about">Product leadership and Salesforce solutions. Connecting customer, product, and profit.</p>
+        </div>
+        <nav class="footer__col" aria-label="Footer">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#main">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Services">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Product Leadership</a></li>
+            <li><a href="#salesforce-expertise">Salesforce Solutions</a></li>
+            <li><a href="#services">Thread Diagnostic</a></li>
+            <li><a href="#services">Fractional Product Owner</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col footer__col--contact">
+          <h4>Contact</h4>
+          <address>
+            <a href="mailto:bob@commonthreadconsult.com">bob@commonthreadconsult.com</a><br>
+            Monday to Friday, 8am to 6pm Pacific
+          </address>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Common Thread Consulting. Independent consultancy, not affiliated with Salesforce. Salesforce is a trademark of Salesforce, Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+/* Common Thread Consulting — site behaviour (no dependencies) */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var header = document.querySelector('.site-header');
+  var toggle = document.querySelector('.nav__toggle');
+  var menu = document.getElementById('site-menu');
+
+  /* Header: solid background after scrolling */
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile navigation */
+  function setMenu(open) {
+    document.body.classList.toggle('nav-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+  }
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      setMenu(!document.body.classList.contains('nav-open'));
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 881px)').addEventListener('change', function (e) {
+      if (e.matches) setMenu(false);
+    });
+  }
+
+  /* Footer year */
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
+
+</script>
+
+</body>
+</html>
